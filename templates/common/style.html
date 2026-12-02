@@ -361,8 +361,13 @@
         padding: 18px 0;
 
         .head, .info {
-          flex-wrap: wrap;
           gap: 10px;
+        }
+        .head {
+          @media only screen and (max-width: 600px) {
+            flex-direction: column;
+            align-items: flex-start;
+          }
         }
 
         .icon {
@@ -377,6 +382,8 @@
         }
         .value {
           flex-direction: column;
+          min-width: 0;
+          overflow-wrap: anywhere;
 
           h3 {
             font-size: 14px;
@@ -399,6 +406,12 @@
           font-size: 13px;
           color: var(--color-subtitle);
           text-align: end;
+          flex-shrink: 0;
+
+          @media only screen and (max-width: 600px) {
+            white-space: normal;
+            text-align: start;
+          }
         }
       }
       img {
